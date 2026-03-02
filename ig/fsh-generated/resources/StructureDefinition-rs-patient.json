@@ -1,0 +1,95 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rs-patient",
+  "url": "http://rs.demo/fhir/StructureDefinition/rs-patient",
+  "version": "0.1.0",
+  "name": "RS_Patient",
+  "title": "RS Patient (demo profile)",
+  "status": "draft",
+  "description": "RS demo profil: obavezan patient-id (iz izvora), opciono broj osiguranja (RFZO demo), obavezno ime i prezime.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "Patient.identifier:sourcePatientId",
+        "path": "Patient.identifier",
+        "sliceName": "sourcePatientId",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:sourcePatientId.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "urn:synthea:patient-id"
+      },
+      {
+        "id": "Patient.identifier:sourcePatientId.value",
+        "path": "Patient.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Patient.identifier:rfzoInsuranceId",
+        "path": "Patient.identifier",
+        "sliceName": "rfzoInsuranceId",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Patient.identifier:rfzoInsuranceId.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "urn:rs:rfzo:insurance-id"
+      },
+      {
+        "id": "Patient.identifier:rfzoInsuranceId.value",
+        "path": "Patient.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Patient.name",
+        "path": "Patient.name",
+        "min": 1
+      },
+      {
+        "id": "Patient.name.family",
+        "path": "Patient.name.family",
+        "min": 1
+      },
+      {
+        "id": "Patient.name.given",
+        "path": "Patient.name.given",
+        "min": 1
+      },
+      {
+        "id": "Patient.gender",
+        "path": "Patient.gender",
+        "min": 1
+      },
+      {
+        "id": "Patient.birthDate",
+        "path": "Patient.birthDate",
+        "min": 1
+      }
+    ]
+  }
+}

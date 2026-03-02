@@ -1,0 +1,8 @@
+id: rs.fhir.demo
+canonical: http://rs.demo/fhir
+name: RS_Demo_IG
+title: "RS Demo FHIR IG"
+status: draft
+version: 0.1.0
+fhirVersion: 4.0.1
+FSHOnly: true

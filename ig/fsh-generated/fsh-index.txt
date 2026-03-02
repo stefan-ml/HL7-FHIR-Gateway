@@ -1,0 +1,4 @@
+Output File                              Name            Type     FSH File                     Lines
+StructureDefinition-rs-encounter.json    RS_Encounter    Profile  profiles\RS-Encounter.fsh    1 - 28
+StructureDefinition-rs-observation.json  RS_Observation  Profile  profiles\RS-Observation.fsh  1 - 48
+StructureDefinition-rs-patient.json      RS_Patient      Profile  profiles\RS-Patient.fsh      1 - 33

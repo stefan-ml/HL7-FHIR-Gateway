@@ -1,0 +1,23 @@
+{
+  "resourceType": "Observation",
+  "meta": { "profile": ["http://rs.demo/fhir/StructureDefinition/rs-observation"] },
+  "identifier": [
+    { "system": "urn:synthea:observation-key", "value": "dummy" }
+  ],
+  "status": "final",
+  "subject": { "reference": "Patient/1005" },
+  "encounter": { "reference": "Encounter/2471" },
+  "effectiveDateTime": "2008-03-11",
+  "code": {
+    "coding": [
+      { "system": "http://loinc.org", "code": "8302-2", "display": "Body Height" }
+    ],
+    "text": "Body Height"
+  },
+  "valueQuantity": {
+    "value": 166.03,
+    "unit": "cm",
+    "system": "http://unitsofmeasure.org",
+    "code": "cm"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "resourceType": "Patient",
+  "meta": { "profile": ["http://rs.demo/fhir/StructureDefinition/rs-patient"] },
+  "identifier": [
+    { "system": "urn:synthea:patient-id", "value": "71949668-1c2e-43ae-ab0a-64654608defb" }
+  ],
+  "name": [
+    { "family": "Petrovic", "given": ["Milan"] }
+  ],
+  "gender": "male",
+  "birthDate": "1990-01-01"
+}

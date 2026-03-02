@@ -1,0 +1,26 @@
+[
+  {
+    "outputFile": "StructureDefinition-rs-encounter.json",
+    "fshName": "RS_Encounter",
+    "fshType": "Profile",
+    "fshFile": "profiles\\RS-Encounter.fsh",
+    "startLine": 1,
+    "endLine": 28
+  },
+  {
+    "outputFile": "StructureDefinition-rs-observation.json",
+    "fshName": "RS_Observation",
+    "fshType": "Profile",
+    "fshFile": "profiles\\RS-Observation.fsh",
+    "startLine": 1,
+    "endLine": 48
+  },
+  {
+    "outputFile": "StructureDefinition-rs-patient.json",
+    "fshName": "RS_Patient",
+    "fshType": "Profile",
+    "fshFile": "profiles\\RS-Patient.fsh",
+    "startLine": 1,
+    "endLine": 33
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "rs-encounter",
+  "url": "http://rs.demo/fhir/StructureDefinition/rs-encounter",
+  "version": "0.1.0",
+  "name": "RS_Encounter",
+  "title": "RS Encounter (demo profile)",
+  "status": "draft",
+  "description": "RS demo profil za Encounter uskladjen sa mapperom: obavezni encounter-id, status i subject; period/type/reasonCode su opcioni.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Encounter",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Encounter",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Encounter.identifier",
+        "path": "Encounter.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "Encounter.identifier:sourceEncounterId",
+        "path": "Encounter.identifier",
+        "sliceName": "sourceEncounterId",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Encounter.identifier:sourceEncounterId.system",
+        "path": "Encounter.identifier.system",
+        "min": 1,
+        "fixedUri": "urn:synthea:encounter-id"
+      },
+      {
+        "id": "Encounter.identifier:sourceEncounterId.value",
+        "path": "Encounter.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Encounter.subject",
+        "path": "Encounter.subject",
+        "min": 1,
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Patient"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

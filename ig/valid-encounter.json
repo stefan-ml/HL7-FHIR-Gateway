@@ -1,0 +1,16 @@
+{
+  "resourceType": "Encounter",
+  "meta": {
+    "profile": ["http://rs.demo/fhir/StructureDefinition/rs-encounter"]
+  },
+  "identifier": [
+    {
+      "system": "urn:synthea:encounter-id",
+      "value": "5114a5b4-64b8-47b2-82a6-0ce24aae0943"
+    }
+  ],
+  "status": "finished",
+  "subject": {
+    "reference": "Patient/1005"
+  }
+}
